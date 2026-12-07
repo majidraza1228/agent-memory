@@ -9,3 +9,6 @@ Every backlog ticket becomes a spec here before any code is written.
 
 | Ticket | Title | Status |
 | --- | --- | --- |
+| [TASK-001](TASK-001-memory-manager-core.md) | Memory Manager core store | ready |
+| [TASK-002](TASK-002-semantic-tool-retrieval.md) | Semantic tool retrieval | ready |
+| [TASK-003](TASK-003-memory-extraction-pipeline.md) | Memory extraction pipeline | ready |

@@ -1,0 +1,17 @@
+{
+  "name": "agent-memory-factory",
+  "private": true,
+  "type": "module",
+  "description": "Factory scripts only — the app itself is in pyproject.toml",
+  "scripts": {
+    "verify": "node scripts/factory/scan-secrets.mjs --all && ruff check . && mypy src/agent_memory && pytest --tb=short",
+    "lint": "ruff check .",
+    "typecheck": "mypy src/agent_memory",
+    "test": "pytest",
+    "test:coverage": "pytest --cov=src/agent_memory --cov-fail-under=80",
+    "secrets:scan": "node scripts/factory/scan-secrets.mjs --all",
+    "factory:trace": "node scripts/factory/trace-report.mjs",
+    "factory:wt": "node scripts/factory/worktree.mjs",
+    "prepare": "git config core.hooksPath .githooks"
+  }
+}

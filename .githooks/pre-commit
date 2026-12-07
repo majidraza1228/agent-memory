@@ -1,0 +1,13 @@
+#!/usr/bin/env sh
+# Git pre-commit gate. Catches leaked secrets, lint, types and failing tests. No bypass.
+# Prefer /usr/local/bin/node (Homebrew) over miniconda's node which has a broken sqlite3.
+export PATH="/usr/local/bin:$PATH"
+set -e
+echo "pre-commit: secret scan"
+node scripts/factory/scan-secrets.mjs --staged
+echo "pre-commit: lint"
+ruff check .
+echo "pre-commit: typecheck"
+mypy src/agent_memory
+echo "pre-commit: tests"
+pytest --tb=short -q
